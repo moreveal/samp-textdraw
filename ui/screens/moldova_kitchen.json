@@ -33,7 +33,7 @@
 
     { "use": "rounded_panel", "id": "c1_bd", "scope": "global", "x": 125,   "y": 127,   "w": 184, "h": 42, "radius": 6, "color": "#E59A1AFF" },
     { "use": "rounded_panel", "id": "c1_bg", "scope": "global", "x": 126.5, "y": 128.5, "w": 181, "h": 39, "radius": 5, "color": "#2C1F0EFF" },
-    { "use": "model",  "id": "c1_mod", "scope": "global", "x": 135, "y": 129, "w": 32, "model": 2880,  "rot": [-45, 0, -30],  "zoom": 1.05, "color": "#FFFFFFFF", "allow_overlap": {"with": "c1_bg", "max": 1.0} },
+    { "use": "model",  "id": "c1_mod", "scope": "global", "x": 135, "y": 129, "w": 32, "model": 2880,  "rot": [-45, 0, -30],  "zoom": 1.26, "color": "#FFFFFFFF", "allow_overlap": {"with": "c1_bg", "max": 1.0} },
     { "use": "button", "id": "btn_d1", "scope": "player", "x": 172, "y": 134, "w": 78, "h": 28, "color": "#2C1F0E00", "text_color": "#FFFFFFFF", "label": "Мамалыга", "font": 1, "letter_x": 0.21, "letter_y": 0.96, "outline": 1, "padding": 4, "action": "dish_1", "allow_overlap": {"with": "c1_bg", "max": 1.0} },
     { "use": "text",   "id": "c1_arr", "scope": "global", "x": 296, "y": 143, "alignment": 2, "text": "~>~", "font": 1, "letter_x": 0.20, "letter_y": 0.90, "color": "#F5A623FF" },
 
@@ -50,7 +50,7 @@
     { "use": "button", "id": "btn_d4", "scope": "player", "x": 172, "y": 273, "w": 78, "h": 28, "color": "#1E1B1800", "text_color": "#E7E5E4FF", "label": "Сармале", "font": 1, "letter_x": 0.21, "letter_y": 0.96, "outline": 1, "padding": 4, "action": "dish_4", "allow_overlap": {"with": "c4_bg", "max": 1.0} },
 
     { "use": "panel",  "id": "det_bg", "scope": "global", "x": 320, "y": 127, "w": 196, "h": 188, "color": "#1A1714FF" },
-    { "use": "model",  "id": "det_mod","scope": "player", "x": 376, "y": 129, "w": 84,  "model": 2880, "rot": [-45, 0, -30], "zoom": 1.0, "color": "#FFFFFFFF", "allow_overlap": {"with": "det_bg", "max": 1.0} },
+    { "use": "model",  "id": "det_mod","scope": "player", "x": 376, "y": 129, "w": 84,  "model": 2880, "rot": [-45, 0, -30], "zoom": 1.22, "color": "#FFFFFFFF", "allow_overlap": {"with": "det_bg", "max": 1.0} },
 
     { "use": "text",    "id": "det_nm", "scope": "player", "x": 334, "y": 236, "text": "Мамалыга", "font": 1, "letter_x": 0.27, "letter_y": 1.18, "color": "#F8FAFCFF" },
     { "use": "text",    "id": "det_d1", "scope": "player", "x": 334, "y": 254, "text": "Традиционное молдавское блюдо", "font": 1, "letter_x": 0.16, "letter_y": 0.74, "color": "#A8A29EFF" },

@@ -702,7 +702,7 @@ stock MKIT_InitGlobal()
     TextDrawBackgroundColor(g_MKIT_TD[G_MKIT_TD_MKIT_C1_MOD], 0x00000000);
     TextDrawSetProportional(g_MKIT_TD[G_MKIT_TD_MKIT_C1_MOD], _TD_BOOL(1));
     TextDrawSetPreviewModel(g_MKIT_TD[G_MKIT_TD_MKIT_C1_MOD], 2880);
-    TextDrawSetPreviewRot(g_MKIT_TD[G_MKIT_TD_MKIT_C1_MOD], -45.00, 0.00, -30.00, 1.05);
+    TextDrawSetPreviewRot(g_MKIT_TD[G_MKIT_TD_MKIT_C1_MOD], -45.00, 0.00, -30.00, 1.26);
     g_MKIT_TD[G_MKIT_TD_MKIT_C1_ARR] = TextDrawCreate(296.00, 143.00, "~>~");
     TextDrawFont(g_MKIT_TD[G_MKIT_TD_MKIT_C1_ARR], 1);
     TextDrawLetterSize(g_MKIT_TD[G_MKIT_TD_MKIT_C1_ARR], 0.200, 0.900);
@@ -1006,7 +1006,7 @@ stock MKIT_Show(playerid)
     PlayerTextDrawBackgroundColor(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_MOD], 0x00000000);
     PlayerTextDrawSetProportional(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_MOD], _TD_BOOL(1));
     PlayerTextDrawSetPreviewModel(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_MOD], 2880);
-    PlayerTextDrawSetPreviewRot(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_MOD], -45.00, 0.00, -30.00, 1.00);
+    PlayerTextDrawSetPreviewRot(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_MOD], -45.00, 0.00, -30.00, 1.22);
     PlayerTextDrawShow(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_MOD]);
     g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_NM] = CreatePlayerTextDraw(playerid, 334.00, 236.00, "\x96;a\xAF;a\x9E;\xA8;\x99;a");
     PlayerTextDrawFont(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_NM], 1);
@@ -1157,7 +1157,7 @@ stock MKIT_SetColor_btn_d4(playerid, color)
     return 1;
 }
 
-stock MKIT_SetModel_det_mod(playerid, modelid, Float:rx = -45.00, Float:ry = 0.00, Float:rz = -30.00, Float:zoom = 1.00)
+stock MKIT_SetModel_det_mod(playerid, modelid, Float:rx = -45.00, Float:ry = 0.00, Float:rz = -30.00, Float:zoom = 1.22)
 {
     if (!g_MKIT_Open[playerid]) return 0;
     PlayerTextDrawSetPreviewModel(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_MOD], modelid);
@@ -1166,7 +1166,7 @@ stock MKIT_SetModel_det_mod(playerid, modelid, Float:rx = -45.00, Float:ry = 0.0
     return 1;
 }
 
-stock MKIT_SetModelRot_det_mod(playerid, Float:rx, Float:ry, Float:rz, Float:zoom = 1.00)
+stock MKIT_SetModelRot_det_mod(playerid, Float:rx, Float:ry, Float:rz, Float:zoom = 1.22)
 {
     if (!g_MKIT_Open[playerid]) return 0;
     PlayerTextDrawSetPreviewRot(playerid, g_MKIT_PTD[playerid][P_MKIT_TD_MKIT_DET_MOD], rx, ry, rz, zoom);

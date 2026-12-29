@@ -1,10 +1,10 @@
 """RenderWare DFF parser, IMG v2 & IDE reader, Prineside TXD/PNG texture cache,
-and exact SA:MP SetPreviewRot 3D software rasterizer with perspective-correct UV + Z-buffer.
+and exact SA:MP 0.3.7-R5 SetPreviewRot 3D software rasterizer with perspective-correct UV + Z-buffer.
 
-Camera & Euler math ported directly from devbluen/samp-preview-studio (snapshot.js):
-- BoundingBox centering, radius = ||size|| / 2
-- Euler rotation order ZYX (X -> Y -> Z around world axes)
-- Fixed camera at (0, +dist, 0), up=(0, 0, 1), fov=40 deg, dist = (radius / sin(20 deg)) * zoom
+Assembly-verified against samp.dll 0.3.7-R5 (0x1006BE40, 0x1006C140, 0x1006C3C0, 0x1006C9B0):
+- Bounding sphere radius = max(||v - center||) (approximates CColModel::m_boundSphere.m_fRadius)
+- POSTCONCAT X -> Y -> Z rotation (M = Rx * Ry * Rz) around local origin (0, 0, 0)
+- Camera at (0, 0, 50) looking -Y, up +Z, ViewWindow(0.5, 0.5) => FOV = 2*atan(0.5) = 53.13 deg
 """
 
 import json
@@ -980,7 +980,9 @@ def render_dff_preview(
 
     tex_arrays = _load_model_textures(model_id, tex_names, kind, allow_network=allow_network, gta_path=gta_path)
 
-    radius = max(float(np.linalg.norm(mesh["size"])) * 0.5, 0.05)
+    # True vertex bounding sphere radius (approximates CColModel::m_boundSphere.m_fRadius;
+    # AABB diagonal ||size||*0.5 inflated round objects like burgers/wheels by 1.4x-1.6x).
+    radius = max(float(np.max(np.linalg.norm(verts - center, axis=1))) if len(verts) else 0.05, 0.05)
 
     # Exact SA:MP 0.3.7-R5 POSTCONCAT X->Y->Z rotation around local origin (0,0,0) (samp:0x100B5790)
     R = _rot_matrix_xyz(rot[0], rot[1], rot[2])

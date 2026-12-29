@@ -446,10 +446,10 @@ def test_dff_textures() -> None:
         gc, pc, _, cwc = resolve_screen(clip_sc, load_tokens(), 1280, 720)
         _, wc, _ = validate_primitives(gc, pc, [], cwc, "sanltd", 1280, 720)
         assert any("256x256 RT" in w for w in wc), f"Expected RT clip warning for #2214 zoom=0.86, got {wc}"
-        ok_sc = {"screen": "t_rtok", "components": [{"use": "model", "id": "m_ok", "x": 200, "y": 100, "w": 118, "model": 2214, "rot": [-28, 10, -148], "zoom": 1.12}]}
+        ok_sc = {"screen": "t_rtok", "components": [{"use": "model", "id": "m_ok", "x": 200, "y": 100, "w": 118, "model": 2214, "rot": [-28, 10, -148], "zoom": 1.35}]}
         go, po, _, cwo = resolve_screen(ok_sc, load_tokens(), 1280, 720)
         _, wo, _ = validate_primitives(go, po, [], cwo, "sanltd", 1280, 720)
-        assert not any("256x256 RT" in w for w in wo), f"Unexpected RT clip warning for #2214 zoom=1.12: {wo}"
+        assert not any("256x256 RT" in w for w in wo), f"Unexpected RT clip warning for #2214 zoom=1.35: {wo}"
     # Stage 3 + Sprites + SetModel/SetVisible/Hover-contrast checks
     from tdlib.render import render_model_angles_sheet
     from tdlib.sprites import get_sprite_image, get_sprite_net_counter, render_sprites_sheet, reset_sprite_net_counter
