@@ -1,0 +1,9 @@
+samp-textdraw/cache/
+samp-textdraw/evals/*_sheet.png
+samp-textdraw/evals/*_diff.png
+samp-textdraw/evals/*.gen.inc
+__pycache__/
+*.pyc
+*.amx
+*.zip
+.DS_Store
