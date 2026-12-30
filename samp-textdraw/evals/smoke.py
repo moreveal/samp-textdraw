@@ -69,6 +69,12 @@ def main():
     check(run(budget,report,code=3)['status']=='unknown','Неизвестный фон')
     check(run(budget,report,'--background','0','0','0','0')['status']=='ok','Пустой фон')
     check(run(budget,report,'--background','98','0','98','0',code=1)['status']=='exceeded','Пик спрайтов')
+    exact = run(budget, report, '--background', '12', '252', '8', '0')
+    check(exact['status'] == 'ok' and exact['peaks']['created_player']['remaining'] == 0,
+          'Shop plus HUD should fit exactly in the PTD pool')
+    excess = run(budget, report, '--background', '12', '253', '8', '0', code=1)
+    check(excess['status'] == 'exceeded' and excess['peaks']['created_player']['remaining'] == -1,
+          'One more retained HUD ID should exceed the PTD pool')
     states=run('make_states.py',report,shared/'states.json','--out',job/'states')
     matrix='render_matrix.py'
     result=run(matrix,*states['files'],*profile,'--targets',shared/'targets.json','--out',job/'matrix','--strict')

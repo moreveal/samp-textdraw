@@ -54,6 +54,14 @@ The primary screen is `main`. Declare each additional screen with `--overlap NAM
 - Count shared IDs once. Move shared elements into a separate report or the background. Test two snapshots of the same IDs with different text separately. If a hidden screen retains only some IDs, put those IDs in a separate group.
 - Calculate usage separately for players with different HUD combinations. If the gamemode creates global TDs for each player, count every instance that exists simultaneously on the server.
 
+## Test allocation failure and reopening
+
+When opening a screen creates TDs, check each returned ID against the appropriate invalid constant. Show the screen and enable selection only after the full allocation succeeds. On failure, destroy the IDs created by that attempt and leave the existing HUD and input state intact. Use `Hide` for screens that intentionally retain IDs and `Destroy` when you need their slots back.
+
+The [shop capacity test](../evals/shop_capacity.pwn) uses the actual shop code. It allocates 254 HUD PTDs, attempts to open a shop that needs four more, then releases two HUD IDs and retries. The retry fills the pool exactly. Any shop ID retained by the failed attempt prevents the retry from succeeding. The test also checks the HUD, shop visibility and final cleanup.
+
+To run it, use an isolated open.mp installation with NPC support, a loopback bind, one allowed NPC and server announcements disabled. Add `examples/shop` and the open.mp headers to the compiler's include paths. Compile the fixture to `gamemodes/td_budget.amx`. Compile the same file with `TD_BUDGET_NPC=1` to `npcmodes/td_budget_npc.amx`. Run `td_budget` as the test gamemode and look for `TD_BUDGET PASS` in the server log. The renderer and `evals/smoke.py` run offline.
+
 ## Interpret results and test boundaries
 
 The `states` field shows calculations by state. In `peaks`, the script computes a separate maximum for each limit. The `minimum` field gives the lower bound and `minimum_at` lists the states where it occurs. With fully known background usage, `total` gives the calculated load and `remaining` gives the headroom. A `null` value indicates insufficient data.
